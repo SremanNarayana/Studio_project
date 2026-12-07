@@ -14,6 +14,11 @@ const requirementMap: Record<string, string> = {
   Cinematography: "Videography",
   "Drone Coverage": "Drone Coverage",
   "Live Streaming": "Live Streaming",
+  "Pre-Wedding Shoot": "Pre-Wedding Shoot",
+  "Album Design": "Album Design",
+  "LED Wall": "LED Wall",
+  "Traditional Video": "Traditional Video",
+  Other: "Other",
 };
 
 export async function POST(request: Request) {

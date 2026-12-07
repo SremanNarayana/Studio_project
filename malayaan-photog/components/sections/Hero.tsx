@@ -26,12 +26,12 @@ type HeroImage = {
 // Edit / reorder freely — the carousel adapts to any length (5+ recommended
 // for a seamless loop). Portrait-oriented images look best.
 const heroImages: HeroImage[] = [
-  { src: "/hero-1.jpg", title: "Timeless Moments", category: "Wedding", pos: "center 38%" },
-  { src: "/portfolio-new-7.jpg", title: "Sacred Vows", category: "Traditional", pos: "center 30%" },
-  { src: "/hero-3.jpg", title: "Forever Together", category: "Couple", pos: "center 30%" },
-  { src: "/portfolio-new-1.jpg", title: "Pure Emotions", category: "Pre-Wedding", pos: "center 32%" },
-  { src: "/insta-5.jpg", title: "Golden Hour", category: "Couple", pos: "center 32%" },
-  { src: "/hero-4.jpg", title: "Grand Celebrations", category: "Reception", pos: "center 30%" },
+  { src: "/hero-1.webp", title: "Timeless Moments", category: "Wedding", pos: "center 38%" },
+  { src: "/portfolio-new-7.webp", title: "Sacred Vows", category: "Traditional", pos: "center 30%" },
+  { src: "/hero-3.webp", title: "Forever Together", category: "Couple", pos: "center 30%" },
+  { src: "/portfolio-new-1.webp", title: "Pure Emotions", category: "Pre-Wedding", pos: "center 32%" },
+  { src: "/insta-5.webp", title: "Golden Hour", category: "Couple", pos: "center 32%" },
+  { src: "/hero-4.webp", title: "Grand Celebrations", category: "Reception", pos: "center 30%" },
 ];
 
 const HERO_TEXT = {
@@ -173,8 +173,8 @@ export function Hero() {
 
       {/* Layer 2 — the carousel (with parallax) */}
       <motion.div style={reduce ? undefined : { x: px, y: py }} className="absolute inset-0">
-        {dims.slide > 0 &&
-          heroImages.map((img, i) => {
+        {heroImages.map((img, i) => {
+            if (dims.slide === 0 && i !== 0) return null;
             const off = offsetOf(i, active, n);
             const isCenter = off === 0;
             const abs = Math.abs(off);
@@ -192,15 +192,14 @@ export function Hero() {
                   if (isCenter) router.push(img.href ?? HERO_TEXT.ctaHref);
                   else setActive(active + off);
                 }}
-                className="absolute left-1/2 top-1/2 block cursor-pointer"
+                className="absolute left-1/2 top-1/2 block w-[min(84vw,calc(82vh/1.4))] h-[min(117.6vw,82vh)] sm:w-[min(56vw,calc(82vh/1.32))] sm:h-[min(73.92vw,82vh)] lg:w-[min(35vw,calc(82vh/1.22))] lg:h-[min(42.7vw,82vh)] cursor-pointer"
                 style={{
-                  width: dims.slide,
-                  height: dims.height,
+                  ...(dims.slide > 0 ? { width: dims.slide, height: dims.height } : {}),
                   zIndex: isCenter ? 20 : 12 - abs,
                 }}
                 initial={false}
                 animate={{
-                  x: off * dims.slot - dims.slide / 2,
+                  x: dims.slide > 0 ? off * dims.slot - dims.slide / 2 : "-50%",
                   y: "-50%",
                   scale: reduce ? 1 : isCenter ? 1 : SIDE_SCALE,
                   opacity: onScreen ? (isCenter ? 1 : abs === 1 ? 0.55 : 0.28) : 0,

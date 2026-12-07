@@ -1,11 +1,22 @@
 // Small dependency-free limiter for the public booking endpoints. For a
 // multi-instance deployment, replace this in-memory store with a shared store.
 const attempts = new Map();
+let requestCount = 0;
+const MAX_TRACKED_CLIENTS = 10000;
 
 function publicRateLimit({ windowMs = 15 * 60 * 1000, max = 30 } = {}) {
   return (req, res, next) => {
     const now = Date.now();
+    requestCount += 1;
+    if (requestCount % 256 === 0) {
+      for (const [client, entry] of attempts) {
+        if (entry.resetAt <= now) attempts.delete(client);
+      }
+    }
     const key = req.ip || req.socket.remoteAddress || 'unknown';
+    if (!attempts.has(key) && attempts.size >= MAX_TRACKED_CLIENTS) {
+      attempts.delete(attempts.keys().next().value);
+    }
     const current = attempts.get(key);
 
     if (!current || current.resetAt <= now) {

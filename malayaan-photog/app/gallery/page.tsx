@@ -14,14 +14,14 @@ export const metadata: Metadata = {
       "A collection of timeless moments, emotions and unforgettable memories captured through our lens.",
     url: "/gallery",
     type: "website",
-    images: [{ url: "/portfolio-04.jpg", width: 1200, height: 630, alt: "Malayaan Photography Gallery" }],
+    images: [{ url: "/portfolio-04.webp", width: 1200, height: 630, alt: "Malayaan Photography Gallery" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Gallery | Malayaan Photography",
     description:
       "Wedding, pre-wedding, portrait & cinematic photography across Tamil Nadu.",
-    images: ["/portfolio-04.jpg"],
+    images: ["/portfolio-04.webp"],
   },
 };
 

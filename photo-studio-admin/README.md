@@ -42,6 +42,10 @@ npm install
 npm run dev                # nodemon, http://localhost:5050
 ```
 Requires a running MongoDB instance (local `mongod` or Atlas connection string in `.env`).
+Set `ADMIN_USERNAME` and a long, unique `ADMIN_PASSWORD` in `backend/.env` before
+starting the API. Set `CORS_ORIGINS` to the exact admin frontend origin(s) in
+production. The admin frontend asks for these credentials at sign-in and keeps
+them in memory only; serve the admin app and API over HTTPS in production.
 
 For automatic WhatsApp notifications, onboard an active WhatsApp number in
 MSG91, fund its WhatsApp prepaid balance, and create the approved Utility
@@ -92,23 +96,24 @@ after a deletion.
 | DELETE | `/api/bookings/:id`            | Delete booking                            |
 | PATCH  | `/api/bookings/:id/stage`      | Update one project stage (`stageName`, `status`, `completedDate`, `remarks`) |
 | GET    | `/api/dashboard`               | Dashboard summary cards + 10 most recent bookings |
+| POST   | `/api/client/bookings`          | Public booking enquiry (rate limited) |
+| POST   | `/api/client/bookings/track`    | Public project lookup; requires tracking ID and booking phone number |
+| GET    | `/api/gallery`                  | Public album covers and metadata |
 
 All responses use a standardized envelope:
 ```json
 { "success": true, "message": "...", "data": {...}, "meta": { "page": 1, "totalPages": 3 } }
 ```
 
-## Designed for a future client portal
+## Client tracking and API access
 
-- **No client auth is built** — as scoped, this is admin-only.
-- `Booking.projectTimeline` and top-level fields (`trackingNumber`,
-  `payment.advancePayment/balancePayment`, `currentStage`, `estimatedDeliveryDate`,
-  `adminNotes`) already map 1:1 to the fields a client-facing "track my project"
-  view would need to expose — a future `GET /api/client/bookings/:trackingNumber`
-  route can simply `.select()` this same subset with no schema changes.
-- Routes are namespaced under `/api/*`, leaving `/api/client/*` free.
-- `cors()` in `app.js` is wide open for now — lock it to specific origins once
-  a client frontend exists.
+- Admin API routes require the configured admin credentials. Public booking
+  enquiries and gallery reads remain available for the client-facing website.
+- The public tracking endpoint checks both the tracking ID and the phone number
+  stored on the booking before returning the limited client view.
+- `CORS_ORIGINS` controls browser access to the API. Production must use an
+  explicit allowlist; requests without an `Origin` header remain available for
+  the server-side website proxy.
 
 ## Project Stages (fixed order)
 

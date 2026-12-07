@@ -118,6 +118,10 @@ export function GalleryExperience({ items }: { items: GalleryItem[] }) {
 
   // Infinite scroll — reveal the next page when the sentinel enters view.
   const sentinel = useRef<HTMLDivElement>(null);
+  const loadMoreTimer = useRef<number | null>(null);
+  useEffect(() => () => {
+    if (loadMoreTimer.current !== null) window.clearTimeout(loadMoreTimer.current);
+  }, []);
   useEffect(() => {
     if (!hasMore) return;
     const el = sentinel.current;
@@ -127,7 +131,7 @@ export function GalleryExperience({ items }: { items: GalleryItem[] }) {
         if (e.isIntersecting && !loadingMore) {
           setLoadingMore(true);
           // Brief delay so the loading skeletons are perceptible.
-          window.setTimeout(() => {
+          loadMoreTimer.current = window.setTimeout(() => {
             setVisible((v) => v + PAGE_SIZE);
             setLoadingMore(false);
           }, 550);
@@ -155,7 +159,7 @@ export function GalleryExperience({ items }: { items: GalleryItem[] }) {
             className="absolute inset-0"
           >
             <Image
-              src="/portfolio-04.jpg"
+              src="/portfolio-04.webp"
               alt="Malayaan Photography — cinematic wedding gallery"
               fill
               priority
@@ -307,13 +311,13 @@ export function GalleryExperience({ items }: { items: GalleryItem[] }) {
                 Explore Collections
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </button>
-              <a
-                href="/#process"
+              <Link
+                href="/#latest-video"
                 className="group inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/[0.06] px-8 py-4 text-xs uppercase tracking-[0.2em] text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#c8a96a]/60 hover:bg-white/[0.12]"
               >
                 <Play className="h-4 w-4 fill-current" />
                 Watch Our Films
-              </a>
+              </Link>
             </motion.div>
           </div>
 
@@ -581,6 +585,7 @@ function GalleryCard({
           src={item.coverImage}
           alt={`${item.title} — ${item.category} in ${item.location}`}
           fill
+          unoptimized={/^https?:\/\//.test(item.coverImage)}
           sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, 50vw"
           placeholder="blur"
           blurDataURL={GALLERY_BLUR}

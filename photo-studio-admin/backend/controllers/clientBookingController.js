@@ -97,8 +97,8 @@ const trackClientBooking = asyncHandler(async (req, res) => {
     trackingNumber: req.body.trackingNumber.toUpperCase(),
   });
 
-  if (!booking) {
-    throw new ApiError(404, 'Booking not found. Check the booking ID.');
+  if (!booking || normalizePhone(booking.personalDetails?.phoneNumber) !== normalizePhone(req.body.phoneNumber)) {
+    throw new ApiError(404, 'Booking not found, or the booking details do not match.');
   }
 
   // Older completed projects may have finished before referral accounts were

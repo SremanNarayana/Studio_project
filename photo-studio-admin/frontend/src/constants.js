@@ -39,6 +39,11 @@ export const REQUIREMENTS = [
   'Traditional Photography',
   'Live Streaming',
   'Photo Booth',
+  'Pre-Wedding Shoot',
+  'Album Design',
+  'LED Wall',
+  'Traditional Video',
+  'Other',
 ];
 
 export const EMPTY_BOOKING = {

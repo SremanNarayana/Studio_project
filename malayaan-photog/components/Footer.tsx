@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { MapPin, Phone, Mail, Instagram, Facebook, Youtube } from "lucide-react";
+import { MapPin, Phone, Mail, Instagram, Youtube } from "lucide-react";
 import { SERVICE_AREAS as serviceAreas } from "@/lib/seo";
 
 const services = [
@@ -15,17 +15,60 @@ const services = [
 const quick = [
   { href: "/#portfolio", label: "Portfolio" },
   { href: "/#services", label: "Services" },
-  { href: "/#process", label: "Process" },
   { href: "/track", label: "Track My Project" },
 ];
 
 const insta = [
-  "/insta-1.jpg",
-  "/insta-2.jpg",
-  "/insta-3.jpg",
-  "/insta-4.jpg",
-  "/insta-5.jpg",
-  "/insta-1.jpg", // 6th slot: repeats the first (5 images provided for 6 tiles)
+  "/insta-1.webp",
+  "/insta-2.webp",
+  "/insta-3.webp",
+  "/insta-4.webp",
+  "/insta-5.webp",
+  "/insta-1.webp", // 6th slot: repeats the first (5 images provided for 6 tiles)
+];
+const socialLinks = [
+  { Icon: Instagram, href: "https://www.instagram.com/malayaan.photography/", label: "Instagram" },
+  { Icon: Youtube, href: "https://www.youtube.com/@MalayanPhotography", label: "YouTube" },
+];
+
+const seoLinks = [
+  { label: "Asian Wedding Photography in Madurai", href: "/gallery" },
+  { label: "Best Candid Photographers in Chennai", href: "/gallery" },
+  { label: "Best Candid Photographers in Madurai", href: "/gallery" },
+  { label: "Best Candid Photography in Chennai", href: "/gallery" },
+  { label: "Best Candid Photography in Madurai", href: "/gallery" },
+  { label: "Best Photographers in Madurai", href: "/gallery" },
+  { label: "Best Photography in Madurai", href: "/gallery" },
+  { label: "Best Photography Studio in Madurai", href: "/gallery" },
+  { label: "Best Photo Studio in Madurai", href: "/gallery" },
+  { label: "Best Videographers in Madurai", href: "/gallery" },
+  { label: "Best Wedding Photographers in Chennai", href: "/gallery" },
+  { label: "Best Wedding Photographers in Madurai", href: "/gallery" },
+  { label: "Best Wedding Photography in Madurai", href: "/gallery" },
+  { label: "Candid Photography in Chennai", href: "/gallery" },
+  { label: "Candid Photography in Madurai", href: "/gallery" },
+  { label: "Candid Wedding Photography in Madurai", href: "/gallery" },
+  { label: "Marriage Photography in Madurai", href: "/gallery" },
+  { label: "Photoshoot in Madurai", href: "/gallery" },
+  { label: "Pre and Post Wedding Outdoor Photography", href: "/gallery" },
+  { label: "Pre-Wedding Photography Cost", href: "/packages" },
+  { label: "Pre-Wedding Photography Packages", href: "/packages" },
+  { label: "Pre-Wedding Photoshoot in Madurai", href: "/gallery" },
+  { label: "Professional Wedding Photographers in Chennai", href: "/gallery" },
+  { label: "Professional Wedding Photographers in Madurai", href: "/gallery" },
+  { label: "Wedding Photography Packages in Madurai", href: "/packages" },
+  { label: "Wedding Photography in Chennai", href: "/gallery" },
+  { label: "Wedding Photography in Madurai", href: "/gallery" },
+  { label: "Wedding Photography in Theni", href: "/gallery" },
+  { label: "Wedding Photography in Dindigul", href: "/gallery" },
+  { label: "Wedding Photography in Sivaganga", href: "/gallery" },
+  { label: "Wedding Photography in Virudhunagar", href: "/gallery" },
+  { label: "Wedding Photography in Ramanathapuram", href: "/gallery" },
+  { label: "Wedding Photography in Tenkasi", href: "/gallery" },
+  { label: "Wedding Photography in Thoothukudi", href: "/gallery" },
+  { label: "Wedding Photography in Tirunelveli", href: "/gallery" },
+  { label: "Wedding Photography in Kanyakumari", href: "/gallery" },
+  { label: "Wedding Photography in Tiruchirappalli", href: "/gallery" },
 ];
 
 export function Footer() {
@@ -54,12 +97,14 @@ export function Footer() {
               crafting stories across Tamil Nadu since day one.
             </p>
             <div className="flex gap-3">
-              {[Instagram, Facebook, Youtube].map((Icon, i) => (
+              {socialLinks.map(({ Icon, href, label }) => (
                 <a
-                  key={i}
-                  href="#"
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
                   className="h-10 w-10 inline-flex items-center justify-center rounded-full border border-white/15 text-white/70 hover:border-gold-400 hover:text-gold-300 hover:bg-gold-400/10 transition-all"
-                  aria-label="social"
+                  aria-label={label}
                 >
                   <Icon className="h-4 w-4" />
                 </a>
@@ -130,19 +175,24 @@ export function Footer() {
           <h4 className="text-xs tracking-[0.3em] uppercase text-azure-300 font-medium mb-5">
             Photography Across Tamil Nadu
           </h4>
-          <p className="text-sm text-white/55 leading-relaxed max-w-4xl">
-            Malayaan Photography proudly serves couples and families across Tamil Nadu —
-            including{" "}
-            {serviceAreas.map((area, i) => (
-              <span key={area}>
-                <span className="text-white/75">{area}</span>
-                {i < serviceAreas.length - 1 ? ", " : ""}
+          <p className="text-sm text-white/55 leading-relaxed max-w-4xl mb-4">
+            Malayaan Photography serves couples and families across Tamil Nadu, including{" "}
+            {serviceAreas.join(", ")}. Browse our wedding, candid, pre-wedding and
+            photography package information:
+          </p>
+          <div className="max-w-5xl text-sm leading-relaxed">
+            {seoLinks.map((term, i) => (
+              <span key={term.label}>
+                <Link
+                  href={term.href}
+                  className="text-white/65 underline decoration-white/20 underline-offset-4 transition-colors hover:text-gold-300 hover:decoration-gold-300/60"
+                >
+                  {term.label}
+                </Link>
+                {i < seoLinks.length - 1 ? <span className="text-white/30"> · </span> : null}
               </span>
             ))}
-            . From candid wedding photography and cinematic films to pre-wedding shoots,
-            maternity, baby, house-warming and traditional event coverage — we travel
-            across the state to capture your story.
-          </p>
+          </div>
         </div>
 
         <div className="mt-12 pt-10 border-t border-white/10">
@@ -153,7 +203,9 @@ export function Footer() {
             {insta.map((src, i) => (
               <a
                 key={i}
-                href="#"
+                href="https://www.instagram.com/malayaan.photography/"
+                target="_blank"
+                rel="noreferrer"
                 className="aspect-square overflow-hidden rounded-lg group relative border border-white/5"
               >
                 <Image

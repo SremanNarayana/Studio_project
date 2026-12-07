@@ -8,6 +8,7 @@ import type { PublicBooking } from "@/lib/types";
 
 export default function TrackPage() {
   const [trackingNumber, setTrackingNumber] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [booking, setBooking] = useState<PublicBooking | null>(null);
@@ -24,7 +25,7 @@ export default function TrackPage() {
       const res = await fetch("/api/track", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ trackingNumber }),
+        body: JSON.stringify({ trackingNumber, phoneNumber }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -49,6 +50,7 @@ export default function TrackPage() {
             onBack={() => {
               setBooking(null);
               setTrackingNumber("");
+              setPhoneNumber("");
             }}
           />
         </div>
@@ -80,7 +82,7 @@ export default function TrackPage() {
             Track Your <span className="italic gold-text">Project</span>
           </h1>
           <p className="text-ivory-100/55 font-light">
-            Enter your booking ID to view live progress.
+            Enter your booking ID and the phone number used for the booking.
           </p>
         </div>
 
@@ -90,6 +92,14 @@ export default function TrackPage() {
             value={trackingNumber}
             onChange={setTrackingNumber}
             placeholder="MP-26-001"
+          />
+
+          <FloatingInput
+            label="Booking phone number"
+            value={phoneNumber}
+            onChange={setPhoneNumber}
+            placeholder="Phone number used for the booking"
+            type="tel"
           />
 
           <button

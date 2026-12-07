@@ -9,7 +9,6 @@ const links = [
   { href: "/#portfolio", label: "Portfolio" },
   { href: "/gallery", label: "Gallery" },
   { href: "/#services", label: "Services" },
-  { href: "/#process", label: "Process" },
   { href: "/packages", label: "Packages" },
   { href: "/#about", label: "About" },
   { href: "/book-now", label: "Book Now" },

@@ -10,10 +10,6 @@ const nextConfig = {
   // metadata routes (e.g. /icon.png) during "Collecting page data".
   outputFileTracingRoot: __dirname,
   images: {
-    // Unsplash can exceed Next's optimizer timeout during local development
-    // and cause otherwise healthy pages to return `/_next/image` 500s.
-    // The browser can load these already-optimized editorial URLs directly.
-    unoptimized: true,
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "plus.unsplash.com" },

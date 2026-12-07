@@ -6,6 +6,7 @@ import { useToast } from '../hooks/useToast.jsx';
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 const MAX_ALBUM_IMAGES = 10;
 const MAX_ALBUM_SIZE = 10 * 1024 * 1024;
+const MAX_IMAGE_DIMENSION = 2000;
 const ACCEPTED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const GALLERY_CATEGORIES = [
   'Wedding Photography', 'Pre Wedding', 'Engagement', 'Couple Portraits',
@@ -14,10 +15,30 @@ const GALLERY_CATEGORIES = [
 
 function readImage(file) {
   return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onerror = () => reject(new Error('Could not read that image'));
-    reader.onload = () => resolve(reader.result);
-    reader.readAsDataURL(file);
+    const source = URL.createObjectURL(file);
+    const image = new Image();
+    image.onerror = () => {
+      URL.revokeObjectURL(source);
+      reject(new Error('Could not read that image'));
+    };
+    image.onload = () => {
+      URL.revokeObjectURL(source);
+      const scale = Math.min(1, MAX_IMAGE_DIMENSION / Math.max(image.naturalWidth, image.naturalHeight));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(image.naturalWidth * scale);
+      canvas.height = Math.round(image.naturalHeight * scale);
+      const context = canvas.getContext('2d');
+      if (!context) return reject(new Error('Could not process that image'));
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob((blob) => {
+        if (!blob) return reject(new Error('Could not process that image'));
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Could not process that image'));
+        reader.onload = () => resolve(reader.result);
+        reader.readAsDataURL(blob);
+      }, 'image/webp', 0.82);
+    };
+    image.src = source;
   });
 }
 
@@ -121,7 +142,7 @@ export default function Gallery() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 18 }}>
           {images.map((image) => {
             const id = image.id || image._id;
-            return <div className="card" key={id} style={{ overflow: 'hidden' }}><img src={image.imageData} alt={image.title} style={{ width: '100%', height: 180, objectFit: 'cover' }} /><div style={{ padding: 14, display: 'flex', gap: 10, justifyContent: 'space-between', alignItems: 'center' }}><div><div style={{ fontWeight: 700 }}>{image.title}{image.featured && <span style={{ marginLeft: 6, color: 'var(--gold-600)', fontSize: 11 }}>FEATURED</span>}</div><div style={{ fontSize: 12, color: 'var(--ink-400)', marginTop: 3 }}>{image.category} · {image.eventType}</div><div style={{ fontSize: 12, color: 'var(--ink-400)', marginTop: 3 }}>{image.location} · {image.imagesData?.length || 1} uploaded / {image.photoCount} photos</div></div><button className="btn btn-danger btn-sm" disabled={removingId === id} onClick={() => remove(id)}>{removingId === id ? '...' : 'Remove'}</button></div></div>;
+            return <div className="card" key={id} style={{ overflow: 'hidden' }}><img src={image.imageData} alt={image.title} style={{ width: '100%', height: 180, objectFit: 'cover' }} /><div style={{ padding: 14, display: 'flex', gap: 10, justifyContent: 'space-between', alignItems: 'center' }}><div><div style={{ fontWeight: 700 }}>{image.title}{image.featured && <span style={{ marginLeft: 6, color: 'var(--gold-600)', fontSize: 11 }}>FEATURED</span>}</div><div style={{ fontSize: 12, color: 'var(--ink-400)', marginTop: 3 }}>{image.category} · {image.eventType}</div><div style={{ fontSize: 12, color: 'var(--ink-400)', marginTop: 3 }}>{image.location} · {image.imageCount || 1} uploaded / {image.photoCount} photos</div></div><button className="btn btn-danger btn-sm" disabled={removingId === id} onClick={() => remove(id)}>{removingId === id ? '...' : 'Remove'}</button></div></div>;
           })}
           {images.length === 0 && <div className="card" style={{ padding: 32, gridColumn: '1 / -1', textAlign: 'center', color: 'var(--ink-400)' }}>No uploaded gallery images yet.</div>}
         </div>

@@ -20,13 +20,13 @@ function galleryView(image) {
     description: image.description,
     featured: image.featured,
     imageData: image.imageData,
-    imagesData: image.imagesData?.length ? image.imagesData : [image.imageData],
+    imageCount: image.imagesData?.length || 1,
     createdAt: image.createdAt,
   };
 }
 
 const getGalleryImages = asyncHandler(async (req, res) => {
-  const images = await GalleryImage.find().sort({ createdAt: -1 }).limit(100);
+  const images = await GalleryImage.find().select('-imagesData').sort({ createdAt: -1 }).limit(100);
   return sendSuccess(res, { message: 'Gallery images fetched successfully', data: images.map(galleryView) });
 });
 

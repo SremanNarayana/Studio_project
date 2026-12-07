@@ -8,15 +8,15 @@ import Image from "next/image";
 type Item = { src: string; category: string; title: string; span?: string; pos?: string };
 
 const items: Item[] = [
-  { src: "/portfolio-new-1.jpg", category: "Weddings", title: "Sacred Beginnings", span: "row-span-2" },
-  { src: "/portfolio-new-2.jpg", category: "Couples", title: "Golden Hour" },
-  { src: "/portfolio-new-3.jpg", category: "Traditional", title: "Timeless Grace" },
-  { src: "/portfolio-new-7.jpg", category: "Engagements", title: "She Said Yes", span: "row-span-2" },
-  { src: "/portfolio-new-5.jpg", category: "Couples", title: "Twilight Embrace" },
-  { src: "/portfolio-new-6.jpg", category: "Weddings", title: "Together Forever" },
-  { src: "/portfolio-new-4.jpg", category: "Weddings", title: "Temple Vows", span: "col-span-2", pos: "object-[center_8%]" },
-  { src: "/portfolio-new-8.jpg", category: "Traditional", title: "Heritage & Joy" },
-  { src: "/portfolio-new-9.jpg", category: "Family", title: "Eternal Bond" },
+  { src: "/portfolio-new-1.webp", category: "Weddings", title: "Sacred Beginnings", span: "row-span-2" },
+  { src: "/portfolio-new-2.webp", category: "Couples", title: "Golden Hour" },
+  { src: "/portfolio-new-3.webp", category: "Traditional", title: "Timeless Grace" },
+  { src: "/portfolio-new-7.webp", category: "Engagements", title: "She Said Yes", span: "row-span-2" },
+  { src: "/portfolio-new-5.webp", category: "Couples", title: "Twilight Embrace" },
+  { src: "/portfolio-new-6.webp", category: "Weddings", title: "Together Forever" },
+  { src: "/portfolio-new-4.webp", category: "Weddings", title: "Temple Vows", span: "col-span-2", pos: "object-[center_8%]" },
+  { src: "/portfolio-new-8.webp", category: "Traditional", title: "Heritage & Joy" },
+  { src: "/portfolio-new-9.webp", category: "Family", title: "Eternal Bond" },
 ];
 
 const categories = ["All", "Weddings", "Couples", "Engagements", "Family", "Traditional"];

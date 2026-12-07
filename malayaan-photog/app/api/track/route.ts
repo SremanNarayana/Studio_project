@@ -5,12 +5,10 @@ const API_TIMEOUT_MS = 10_000;
 export async function POST(req: Request) {
   const body = await req.json().catch(() => null);
   const trackingNumber = body?.trackingNumber ?? body?.tracking_number;
+  const phoneNumber = body?.phoneNumber;
 
-  if (!trackingNumber?.trim()) {
-    return NextResponse.json(
-      { error: "Booking ID is required." },
-      { status: 400 }
-    );
+  if (typeof trackingNumber !== "string" || !trackingNumber.trim() || typeof phoneNumber !== "string" || !phoneNumber.trim()) {
+    return NextResponse.json({ error: "Booking ID and booking phone number are required." }, { status: 400 });
   }
 
   const apiUrl = process.env.ADMIN_API_URL?.replace(/\/$/, "");
@@ -23,7 +21,7 @@ export async function POST(req: Request) {
     const response = await fetch(`${apiUrl}/api/client/bookings/track`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ trackingNumber: trackingNumber.trim() }),
+      body: JSON.stringify({ trackingNumber: trackingNumber.trim(), phoneNumber: phoneNumber.trim() }),
       cache: "no-store",
       signal: AbortSignal.timeout(API_TIMEOUT_MS),
     });

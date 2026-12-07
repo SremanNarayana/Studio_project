@@ -59,7 +59,7 @@ export function About() {
         >
           <div className="relative aspect-[4/5] overflow-hidden rounded-sm gold-border">
             <Image
-              src="/about-photo.jpg"
+              src="/about-photo.webp"
               alt="Wedding couple holding hands with garlands"
               fill
               sizes="(min-width: 1024px) 40vw, 100vw"
@@ -93,7 +93,7 @@ export function About() {
           </p>
           <p className="text-base text-ivory-100/55 leading-relaxed font-light mb-12">
             From the first glance between a bride and groom, to the quiet wonder of a
-            newborn's first weeks — we believe photographs are heirlooms in the making. Our
+            newborn&apos;s first weeks — we believe photographs are heirlooms in the making. Our
             studio blends documentary instinct with editorial polish to deliver imagery worthy
             of generations.
           </p>

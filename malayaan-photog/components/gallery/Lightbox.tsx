@@ -33,6 +33,7 @@ export function Lightbox({
   const [copied, setCopied] = useState(false);
   const [downloading, setDownloading] = useState(false);
   const touchStartX = useRef<number | null>(null);
+  const copiedTimer = useRef<number | null>(null);
   const open = index !== null && index >= 0 && index < items.length;
   const item = open ? items[index] : null;
 
@@ -70,7 +71,12 @@ export function Lightbox({
   useEffect(() => {
     setCopied(false);
     setDownloading(false);
+    if (copiedTimer.current !== null) window.clearTimeout(copiedTimer.current);
   }, [index]);
+
+  useEffect(() => () => {
+    if (copiedTimer.current !== null) window.clearTimeout(copiedTimer.current);
+  }, []);
 
   const share = async () => {
     if (!item) return;
@@ -82,7 +88,7 @@ export function Lightbox({
       } else if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(url);
         setCopied(true);
-        window.setTimeout(() => setCopied(false), 1800);
+        copiedTimer.current = window.setTimeout(() => setCopied(false), 1800);
       } else {
         window.prompt("Copy this link:", url);
       }
@@ -215,6 +221,7 @@ export function Lightbox({
                     src={item.coverImage}
                     alt={`${item.title} — ${item.category} in ${item.location}`}
                     fill
+                    unoptimized={/^https?:\/\//.test(item.coverImage)}
                     sizes="100vw"
                     placeholder="blur"
                     blurDataURL={GALLERY_BLUR}
