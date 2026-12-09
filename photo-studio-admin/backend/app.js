@@ -10,7 +10,6 @@ const analyticsRoutes = require('./routes/analyticsRoutes');
 const galleryRoutes = require('./routes/galleryRoutes');
 const referralRoutes = require('./routes/referralRoutes');
 const { errorHandler, notFound } = require('./middleware/errorHandler');
-const { requireAdminAuth } = require('./middleware/adminAuth');
 
 const app = express();
 
@@ -38,20 +37,16 @@ app.get('/api/health', (req, res) => {
   res.json({ success: true, message: 'Photography Studio Admin API is running' });
 });
 
-app.get('/api/auth/session', requireAdminAuth, (req, res) => {
-  res.json({ success: true, authenticated: true });
-});
-
 // ---------- Admin API routes ----------
 // Everything here is namespaced under /api so that /api/client/* can be
 // added later for the client portal without touching these routes.
-app.use('/api/bookings', requireAdminAuth, bookingRoutes);
-app.use('/api/dashboard', requireAdminAuth, dashboardRoutes);
+app.use('/api/bookings', bookingRoutes);
+app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/client/bookings', clientBookingRoutes);
-app.use('/api/settings', requireAdminAuth, settingsRoutes);
-app.use('/api/analytics', requireAdminAuth, analyticsRoutes);
+app.use('/api/settings', settingsRoutes);
+app.use('/api/analytics', analyticsRoutes);
 app.use('/api/gallery', galleryRoutes);
-app.use('/api/referrals', requireAdminAuth, referralRoutes);
+app.use('/api/referrals', referralRoutes);
 
 // ---------- 404 + error handling (must be last) ----------
 app.use(notFound);

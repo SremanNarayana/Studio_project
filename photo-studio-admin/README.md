@@ -42,10 +42,8 @@ npm install
 npm run dev                # nodemon, http://localhost:5050
 ```
 Requires a running MongoDB instance (local `mongod` or Atlas connection string in `.env`).
-Set `ADMIN_USERNAME` and a long, unique `ADMIN_PASSWORD` in `backend/.env` before
-starting the API. Set `CORS_ORIGINS` to the exact admin frontend origin(s) in
-production. The admin frontend asks for these credentials at sign-in and keeps
-them in memory only; serve the admin app and API over HTTPS in production.
+Set `CORS_ORIGINS` to the exact admin frontend origin(s) in production. The
+admin portal opens directly without a sign-in prompt.
 
 For automatic WhatsApp notifications, onboard an active WhatsApp number in
 MSG91, fund its WhatsApp prepaid balance, and create the approved Utility
@@ -107,8 +105,8 @@ All responses use a standardized envelope:
 
 ## Client tracking and API access
 
-- Admin API routes require the configured admin credentials. Public booking
-  enquiries and gallery reads remain available for the client-facing website.
+- Admin API routes are available without sign-in. Public booking enquiries and
+  gallery reads remain available for the client-facing website.
 - The public tracking endpoint checks both the tracking ID and the phone number
   stored on the booking before returning the limited client view.
 - `CORS_ORIGINS` controls browser access to the API. Production must use an

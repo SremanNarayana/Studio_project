@@ -6,23 +6,6 @@ const api = axios.create({
   headers: { 'Content-Type': 'application/json' },
 });
 
-let adminAuthorization = '';
-
-export function setAdminCredentials(username, password) {
-  const bytes = new TextEncoder().encode(`${username}:${password}`);
-  const binary = Array.from(bytes, (byte) => String.fromCharCode(byte)).join('');
-  adminAuthorization = `Basic ${btoa(binary)}`;
-}
-
-export function clearAdminCredentials() {
-  adminAuthorization = '';
-}
-
-api.interceptors.request.use((config) => {
-  if (adminAuthorization) config.headers.Authorization = adminAuthorization;
-  return config;
-});
-
 // Normalize errors so every caller can just read err.message
 api.interceptors.response.use(
   (res) => res.data,
