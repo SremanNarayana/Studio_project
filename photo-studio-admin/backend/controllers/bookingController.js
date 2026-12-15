@@ -86,7 +86,7 @@ const getBookings = asyncHandler(async (req, res) => {
   }
 
   const sortField = req.query.sortBy || 'createdAt';
-  const sortOrder = req.query.order === 'asc' ? 1 : -1;
+  const sortOrder = req.query.order === 'asc' ? 1 : req.query.order === 'desc' ? -1 : sortField === 'createdAt' ? 1 : -1;
 
   const [bookings, total] = await Promise.all([
     Booking.find(filter).sort({ [sortField]: sortOrder }).skip(skip).limit(limit),
@@ -116,7 +116,7 @@ const searchBookings = asyncHandler(async (req, res) => {
       { 'personalDetails.phoneNumber': regex },
       { 'personalDetails.emailAddress': regex },
     ],
-  }).sort({ createdAt: -1 });
+  }).sort({ createdAt: 1 });
 
   return sendSuccess(res, { message: 'Search results', data: bookings });
 });
