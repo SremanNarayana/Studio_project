@@ -4,7 +4,7 @@ import Spinner from '../components/Spinner.jsx';
 import { useToast } from '../hooks/useToast.jsx';
 
 const SAMPLE = {
-  clientName: 'Ananya', trackingId: 'MP-26-001', stageName: 'Editing',
+  clientName: 'Ananya', trackingId: 'MP01234', stageName: 'Editing',
   paymentAmount: '₹5,000',
   paymentDescription: 'Advance payment',
   paymentLine: 'Payment received: ₹5,000 (Advance payment)',

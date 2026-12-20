@@ -240,7 +240,7 @@ function BookingModal({
     booking
       ? { ...booking }
       : {
-          booking_id: `MLY-${new Date().getFullYear()}-${String(Math.floor(Math.random() * 900) + 100)}`,
+          booking_id: `MP${String(Math.floor(Math.random() * 100000)).padStart(5, "0")}`,
           tracking_number: `TRK-${Math.random().toString(36).slice(2, 8).toUpperCase()}`,
           current_stage: "booking_confirmed",
           edited_photos: 0,

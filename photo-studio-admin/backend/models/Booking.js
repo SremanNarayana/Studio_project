@@ -69,6 +69,8 @@ const bookingSchema = new mongoose.Schema(
       // before validation would ever see it missing.
     },
 
+    legacyTrackingNumber: { type: String, unique: true, sparse: true },
+
     // Public booking requests remain pending until the studio reviews them.
     approvalStatus: {
       type: String,

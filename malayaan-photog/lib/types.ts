@@ -109,7 +109,7 @@ export type PublicBooking = {
 export const DEMO_BOOKINGS: Booking[] = [
   {
     id: "demo-1",
-    booking_id: "MLY-2026-001",
+    booking_id: "MP01234",
     tracking_number: "TRK-A7K9D2",
     client_name: "Sangeetha & Karthik",
     client_email: "sangeetha@example.com",
