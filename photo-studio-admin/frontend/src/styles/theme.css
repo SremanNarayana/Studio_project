@@ -5,7 +5,7 @@
    a studio's contact-sheet ledger rather than a generic SaaS dashboard.
    Display type: Playfair Display (the same elegant serif a studio would put
    on a wedding album cover). Body/UI type: Inter. Data/tracking numbers:
-   JetBrains Mono, so a code like MP01234 reads like a negative/frame id.
+   JetBrains Mono, so a code like MP-26-001 reads like a negative/frame id.
    ========================================================================== */
 
 :root {

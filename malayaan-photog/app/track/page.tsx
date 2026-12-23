@@ -91,7 +91,7 @@ export default function TrackPage() {
             label="Tracking ID"
             value={trackingNumber}
             onChange={setTrackingNumber}
-            placeholder="MP01234"
+            placeholder="MP-26-001"
           />
 
           <FloatingInput

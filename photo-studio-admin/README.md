@@ -75,7 +75,7 @@ Vite is pre-configured to proxy `/api/*` requests to `http://localhost:5050`
 
 ## Tracking Numbers
 
-Format: `MP` + five random digits → e.g. `MP01234`, `MP56789`.
+Format: `MP-{YY}-{seq}` → e.g. `MP-26-001`, `MP-26-002`.
 
 Generated atomically via a dedicated `Counter` collection (one document per
 year, incremented with `findOneAndUpdate` + `$inc`). This avoids the classic

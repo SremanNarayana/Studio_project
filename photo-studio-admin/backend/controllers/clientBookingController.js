@@ -94,10 +94,7 @@ const createClientBooking = asyncHandler(async (req, res) => {
 // @route POST /api/client/bookings/track
 const trackClientBooking = asyncHandler(async (req, res) => {
   const booking = await Booking.findOne({
-    $or: [
-      { trackingNumber: req.body.trackingNumber.toUpperCase() },
-      { legacyTrackingNumber: req.body.trackingNumber.toUpperCase() },
-    ],
+    trackingNumber: req.body.trackingNumber.toUpperCase(),
   });
 
   if (!booking || normalizePhone(booking.personalDetails?.phoneNumber) !== normalizePhone(req.body.phoneNumber)) {

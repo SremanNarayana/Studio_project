@@ -1,19 +1,13 @@
 require('dotenv').config();
 const app = require('./app');
 const connectDB = require('./config/db');
-const migrateTrackingNumbers = require('./utils/migrateTrackingNumbers');
 
 const PORT = process.env.PORT || 5000;
 
-connectDB().then(async () => {
-  const migrated = await migrateTrackingNumbers();
-  if (migrated) console.log(`Updated ${migrated} legacy tracking IDs.`);
+connectDB().then(() => {
   app.listen(PORT, () => {
     console.log(`Server running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
   });
-}).catch((error) => {
-  console.error('Startup failed:', error.message);
-  process.exit(1);
 });
 
 // Prevent the process from dying silently on unhandled promise rejections.
